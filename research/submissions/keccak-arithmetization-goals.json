@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "infrastructure",
+  "title": "Keccak-f[1600] Specification, Zero-State KAT, Cost Models, and Tiered Open Goals",
+  "claim": "PROVED IN THIS BUNDLE: Keccak.result proves 24-round zero KAT, 1600-bit chi^4=id, & Bijective bitsZ; helpers prove mc_and_pos & polyRMFE_le. MCLe/MCGe f k: f on State uses <=k / >=k ANDs in XOR-AND programs (XOR/NOT/1 free). PolyRMFE k d: GF(2)-linear maps embed k bits in deg <d binary polys whose product projects linearly to bitwise AND. OPEN GOALS DEFINED (NOT PROVED HERE): Warm-up: Goal1_Slicing (transpose64), Goal2_Baseline (round<=1600 & keccakF<=38400), Goal6_NoPerfectRmfe (PolyRMFE k k->k<=3); Target: Goal3_Rmfe32 (PolyRMFE 32 53), Goal4_RoundTight (round>=1600), Goal7_RmfeGapOne ((PolyRMFE k (k+1)->k<=5) & PolyRMFE 5 6); Frontier: Goal5_TwoRounds (2-round>=1600), Goal8_Rmfe16Tight (PolyRMFE 16 23 open), Goal9_KeccakLower (keccakF>=1601), Goal10_KeccakUpper (keccakF<=38399 open). Full details: Sections 1-2 formalize 25-lane 64-bit Keccak-f[1600] (FIPS 202) and its 1600-bit ZMod 2 view bitsZ; Sections 3-5 formalize XOR-AND straight-line multiplicative complexity (MCAtMost/MCLe/MCGe), unreduced GF(2)[X] reverse multiplication-friendly embeddings (PolyRMFE), and the 6-level Rust witness bit-slicing network transpose64 (leanVM witness.rs:94-116). Alongside Keccak.result (kat_zero, chi_order, bitsZ_bijective), the Lean source proves helper non-vacuity and structural lemmas chi_bijective, rc_length, rounds_append, keccakF_split, mc_id, mc_and_one, mc_and_pos, polyRMFE_one, polyRMFE_two, and polyRMFE_le. Target baseline bounds for full Keccak-f[1600] are enrolled via Goal2_Baseline (upper bound 38,400), Goal9_KeccakLower (super-1600 lower bound >= 1,601), and Goal10_KeccakUpper (sub-38,400 upper bound <= 38,399).",
+  "novelty": "Provides a self-contained Mathlib-only Lean 4.36 specification of 24-round Keccak-f[1600], leanVM witness bit-slicing (transpose64), semantic XOR-AND multiplicative complexity over ZMod 2 (MCAtMost), and unreduced GF(2)[X] polynomial RMFEs (PolyRMFE). Proves in Keccak.result the in-kernel 24-round XKCP zero-state KAT for the FIPS 202 permutation (kat_zero), 1600-bit four-fold involution chi^[4] = id (chi_order), and bijectivity of bitsZ (bitsZ_bijective), plus helper source lemmas mc_and_pos (affine quad-sum invariance), polyRMFE_le (coefficient-truncation injectivity), polyRMFE_one, polyRMFE_two, chi_bijective, and keccakF_split, while exporting 10 closed Prop goals across Warm-up (Goal1, Goal2, Goal6), Target (Goal3, Goal4, Goal7), and Frontier (Goal5, Goal8, Goal9, Goal10) tiers. Does not claim discovery of FIPS 202 or the leanVM GKR protocol.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS PUB 202 (2015), Sections 3.1-3.4, and XKCP KeccakF-1600-IntermediateValues.txt",
+      "relationship": "FIPS 202 defines the 25-lane 64-bit state, step mappings, 24 round constants, and bit indexing; XKCP supplies the 24-round zero-state test vector verified by kat_zero."
+    },
+    {
+      "reference": "leanEthereum/leanVM @ d3228718029c792de015f75f469624ba2ac8f080 (formal/Statement/Keccak.lean, witness.rs:94-116, Annex C)",
+      "relationship": "Supplies the reference (16, 24) polynomial RMFE model, 12+12 round commitment segmentation, and 6-level Rust transpose64 bit-slicing network transcribed here."
+    },
+    {
+      "reference": "leanEthereum/leanVM Issue #721 (2026-11-06): 32-instance (32, 53) RMFE packing for Keccak GKR",
+      "relationship": "Proposes the unreviewed (32, 53) binary polynomial RMFE formalized here as Target Goal3_Rmfe32."
+    },
+    {
+      "reference": "ethereum/EthLib @ 212d502f4cdecf59985e427a7c31e5a623be5416 (EthLib/Cryptography/Hash/Keccak.lean, Permutation.lean)",
+      "relationship": "Upstream CC0 Lean 4.36 Keccak specification and bijectivity development; our standalone Lane/State definitions use BitVec 64 and Mathlib-only imports."
+    },
+    {
+      "reference": "Stoffelen (FSE 2016, ePrint 2016/198) and Cascudo, Cramer, Xing, Yuan (CRYPTO 2018)",
+      "relationship": "Establish multiplicative complexity of 5-bit chi (MC = 5) and field RMFE length bounds; motivate Cost Models A and B and tiered Goals 2-10."
+    }
+  ],
+  "research_direction": "Algebraic gate-count and polynomial-RMFE cost models and tiered verification targets for 24-round Keccak-f[1600]",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS PUB 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Authoritative specification of the 24-round Keccak-f[1600] permutation, round constants RC[0..23], rho offsets, and bit-indexing convention formalized in Sections 1-2.",
+        "priority_evidence": "Published August 2015 by NIST; kat_zero verifies the permutation against the XKCP zero-state vector."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/d3228718029c792de015f75f469624ba2ac8f080",
+        "title": "leanVM: Post-Quantum zkVM and Keccak-f[1600] GKR Prover (commit d3228718)",
+        "authors": [
+          "leanEthereum Contributors"
+        ],
+        "relationship": "Upstream Apache-2.0/MIT repository defining the polynomial RMFE embedding model (Annex C) and Rust transpose64 witness bit-slicing routine.",
+        "priority_evidence": "Pinned upstream commit d3228718029c792de015f75f469624ba2ac8f080 (2026-12-03) on Lean 4.36.0 and Mathlib fc4f59e5."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/issues/721",
+        "title": "leanVM Issue #721: Pack 32 Keccak instances via a (32, 53) binary polynomial RMFE",
+        "authors": [
+          "leanEthereum Contributors"
+        ],
+        "relationship": "Source of the open (32, 53) polynomial RMFE construction target formalized here as Target Goal3_Rmfe32.",
+        "priority_evidence": "Open upstream issue #721 filed 2026-11-06 in leanEthereum/leanVM."
+      }
+    ],
+    "discovery_basis": "Audited leanEthereum/leanVM @ d3228718 and ethereum/EthLib @ 212d502f against NIST FIPS 202 and multiplicative-complexity / RMFE literature. Keccak-f[1600], (16, 24) RMFE tables, and GKR layer soundness exist upstream in multi-package builds, whereas Mathlib-only gate-count bounds — Goal2_Baseline (38,400 upper bound), Goal4_RoundTight, Goal5_TwoRounds, Goal9_KeccakLower (>= 1,601), and Goal10_KeccakUpper (<= 38,399) — along with (32, 53) RMFE existence (Goal 3), sharp small-gap polynomial RMFE thresholds (Goals 6, 7), (16, 23) feasibility (Goal 8), and Rust transpose64 correctness (Goal 1) are unproved upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-arithmetization-goals.json",
+    "reproduce": "Run pnp check research/submissions/keccak-arithmetization-goals.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F",
+    "contributions": "Authored the standalone Mathlib-only Lean 4.36 Keccak-f[1600] and cost-model definitions, proved Keccak.result (kat_zero, 1600-bit chi_order, bitsZ_bijective) and helper non-vacuity lemmas (mc_and_pos, polyRMFE_two, polyRMFE_le, keccakF_split), and formulated tiered open Goals 1-10."
+  },
+  "limitations": "Cost Model A (XOR-AND gate count) and Cost Model B (GF(2)[X] RMFE degree width) capture nonlinear sumcheck products and carry-less multiplication packing density, NOT wall-clock proving speed, memory bandwidth, SIMD/cache behavior, commitment or Merkle opening size, recursion cost, or Rust binary faithfulness. Goals 1-10 are defined as Prop targets and NOT proved here: Goal5_TwoRounds and Goal9_KeccakLower (rank + first-gate degree argument, compute-bound in kernel) are expected true, while Goal8_Rmfe16Tight and Goal10_KeccakUpper are genuinely open research problems. Helper export_closure includes (GoalN -> True) conjuncts solely so the verified export registers each open goal predicate for compact downstream closures."
+}
