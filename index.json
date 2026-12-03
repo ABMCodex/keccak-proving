@@ -13,13 +13,13 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tight committed-word bounds for a padded batch of leanVM's stable Keccak prover, with the 64-bit Shape::new precondition",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-3-7371d345bb50-c5d6030e82c7.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47129631926",
-      "updatedAt": "2026-12-03T14:49:40.494Z",
+      "updatedAt": "2026-12-03T14:49:45.616Z",
       "commentId": 7381874051,
       "needsResume": true
     }
