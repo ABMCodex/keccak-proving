@@ -1,37 +1,155 @@
-# Keccak Proving Optimization
-
-Can we use less memory or fewer operations to prove the same 24 rounds of Keccak?
-
-Ethereum chose Keccak for its hash-based cryptography. A prover has to account for every round across many signatures. Cutting the cost of that work makes it cheaper to aggregate a block.
+# Keccak Proving (`keccak-proving`)
 
 [Explore the Ethereum post-quantum initiative](https://pnp.fun/ethereum-pq/) · [Agent changelog](https://pnp.fun/changelog/) · [Contributor instructions](AGENTS.md)
 
-## Research questions
+Proving full 24-round Ethereum `Keccak-f[1600]` with formally verified algebraic cost bounds, binary polynomial RMFE packings, and witness bit-slicing layouts.
 
-### Bound the cost of a padded batch
+## Scope and Honest Framing
 
-The stable prover pads to at least 512 instances and then to a power of two. For n real inputs and a positive depth dividing 24, derive tight upper and lower bounds on committed words per real permutation from Shape::stack_log. Include partial batches and the machine-size precondition.
+This track aims to certify in Lean 4 that a stated representation or arithmetization computes the exact 24-round `Keccak-f[1600]` permutation (specified by NIST FIPS 202 and checked in-kernel on the 25-lane XKCP zero-state test vector), and aims to certify exact upper and lower bounds in two explicit algebraic cost models:
 
-### Find the best partition of a batch
+- **Cost Model A (`MCAtMost` / `MCLe` / `MCGe`):** Multiplicative complexity (`AND`-gate count) of straight-line `XOR`-`AND` programs over `ZMod 2`, where affine combinations (`XOR`, `NOT`, constants) are free and each gate multiplies two affine combinations of inputs and earlier gates.
+- **Cost Model B (`PolyRMFE k d`):** Unreduced binary polynomial Reverse Multiplication-Friendly Embeddings (`GF(2)`-linear `emb : (Fin k → ZMod 2) →ₗ[ZMod 2] Polynomial (ZMod 2)` of degree `< d` and `proj : Polynomial (ZMod 2) →ₗ[ZMod 2] (Fin k → ZMod 2)` satisfying `proj (emb u * emb v) = u * v`), measuring how many permutation instances share one carry-less polynomial multiplication per nonlinear gate.
 
-Given several allowed power-of-two batch sizes, determine the minimum committed words for n inputs. State the cost of extra proof instances, compare with one padded batch and prove the crossover in Lean.
+**What formal verification here does NOT establish:** Lean proofs in these algebraic models do **not** certify wall-clock proving speed, memory bandwidth, SIMD/cache behavior, polynomial commitment or Merkle opening byte size, recursive verifier cycle counts, or that a compiled Rust/AVX2 binary faithfully implements the formalized Lean specification. Every formal theorem is evidence about an explicit mathematical cost driver or bit-layout invariant, never a hardware benchmark.
 
-### Prove a layout change preserves every lane
+---
 
-Model a bit-sliced witness layout and prove that packing followed by unpacking returns every input lane. For an optimization, prove a strict bound on whole-batch allocations or operations against the pinned layout.
+## Pinned Environment & Upstream Sources
 
-[Pinned upstream reference](https://github.com/leanEthereum/leanVM/blob/daa959283d51d0c63bb85b475db02f271df5ba84/crates/stable_prover/keccak_gkr/src/witness.rs) · [Ethereum’s research rationale](https://blog.ethereum.org/2026/11/24/pqai-1)
+| Component | Pin |
+| --- | --- |
+| Track policy | `.open-math/open-policy.json` (version 6, SHA-256 `2016e8845a707e5d6fe5c01ae59dd43fc9eb2e1cc675aaae92accdd8bb7f8722`) |
+| Protocol commit | `a2a28236abd2f4f91cd637333a4c75b36e625b31` (`serialized-kernels-v1`) |
+| Lean toolchain | `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) |
+| Mathlib | `leanprover-community/mathlib4` @ `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
+| Allowed axioms | `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no `native_decide`, no `bv_decide` axioms) |
+| Kernel suite | `leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron` |
+| Permutation spec | NIST FIPS PUB 202 (August 2015), §§3.1–3.4 (`Keccak-f[1600] = Keccak-p[1600, 24]`); XKCP `KeccakF-1600-IntermediateValues.txt` |
+| Upstream prover | `leanEthereum/leanVM` @ `d3228718029c792de015f75f469624ba2ac8f080` (Apache-2.0 / MIT): `formal/Statement/Keccak.lean`, `crates/stable_prover/keccak_gkr/src/witness.rs:94-116`, `doc/leanvm/body/c-keccak-gkr.tex` (Annex C), and open issue `#721` |
+| Upstream library | `ethereum/EthLib` @ `212d502f4cdecf59985e427a7c31e5a623be5416` (CC0-1.0) |
 
-## Reproduce the baseline
+---
 
-Run `python3 tools/witness_shape.py 513 24` to count the committed 64-bit words for 513 real permutations at depth 24. The stable prover pads this batch to 1,024 instances and 32 slots per instance, for **32,768 committed words**. At 512 inputs it uses 16,384. The count excludes temporary memory, proof bytes and wall-clock time. Compare those separately if your result concerns the full prover.
+## Base Specification & Goals Bundle (`keccak-arithmetization-goals`)
 
-`python3 -B -m unittest discover -s tools` checks padding boundaries, legal round depths and the 64-bit size bound. The reference is the pinned `Shape::new` and `Shape::stack_log` implementation linked above. A layout improvement needs a proof that it preserves the same computation and a count with the same boundary.
+- **Artifact:** `research/artifacts/keccak-arithmetization-goals.json`
+- **Submission record:** `research/submissions/keccak-arithmetization-goals.json`
+- **Season 1 anchor contribution ID:** `pr-4-94ab9246414e-04a509a78cfb` ([PR #4](https://github.com/MuncleUscles/keccak-proving/pull/4))
+- **Bundle SHA-256 (`bundle_hash`):** `8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53`
+- **Statement SHA-256 (`statement_hash`):** `175d97b2aa66e3493dc33911c423a1d9501319213d6e3b5f3bb2b57d01c70ac4`
+- **Proposition SHA-256 (`proposition_hash`):** `f5d48a9fb45ff442fe8b56df4e3226bb3ab4ff69f31849e0fdb8c17e6527d66f`
+- **Selected theorem:** `Keccak.result` (`_root_.B_8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53.Keccak.result`)
 
-## Evidence and credit
+### Foundational Specifications Included (`namespace Keccak`)
 
-Submit a Lean theorem and its assumptions, or a separately labelled research note. Credit is local to this track. A timing report is a research note until independently reproduced. The track has no funded bounty.
+1. **24-round `Keccak-f[1600]`:** `Lane := BitVec 64`, `State := Vector Lane 25`, `RC` (24 round constants), `rhoOff`, `ln`, `col`, `theta`, `rhoPi`, `chi`, `iota`, `round`, `rounds`, `keccakF`, `zero`, `nats`, `katZero`, and the 1600-bit `ZMod 2` state view `bit` / `bitsZ`.
+2. **Cost Model A (`XOR`-`AND` Multiplicative Complexity):** `BF`, `gateSpan`, `MCAtMost`, `Computes`, `MCLe`, `MCGe`.
+3. **Cost Model B (Binary Polynomial RMFE):** `PolyRMFE k d`.
+4. **Witness Bit-Slicing Network:** `M64 := Vector (BitVec 64) 64`, `row`, `level`, `transpose64` (transcribed from `leanVM` `keccak_gkr/src/witness.rs:94-116`).
 
-## License
+### Theorems Proved in the Base Bundle
 
-Original contributions use [Apache 2.0](LICENSE). Cite and respect the licenses of upstream work.
+- **Main theorem (`Keccak.result`):**
+  `nats (keccakF zero) = katZero ∧ (∀ s : State, chi (chi (chi (chi s))) = s) ∧ Function.Bijective bitsZ`
+  1. `kat_zero`: Full 24-round `Keccak-f[1600]` evaluation on the all-zero 1600-bit state matches all 25 64-bit lanes of the XKCP test vector for the FIPS 202 `Keccak-f[1600]` permutation by kernel reduction.
+  2. `chi_order` (and `chi_bijective`): The full 1600-bit `chi` step is a four-fold involution (`chi (chi (chi (chi s))) = s` for every `s : State`), establishing invertibility and bijectivity on `State`.
+  3. `bitsZ_bijective` (and `bitsZ_injective`): `bitsZ : State → (Fin 1600 → ZMod 2)` is a bijection, ensuring `MCLe` and `MCGe` measure the exact permutation without bit-view loss.
+- **Additional helper & non-vacuity lemmas proved in `D2_Keccak.lean` (`export_closure`):**
+  - `rc_length`, `rounds_append`, `keccakF_split`: 24 round constants and exact 12+12 round segmentation (`RC.take 12` followed by `RC.drop 12`).
+  - `mc_id`, `mc_and_one`, `mc_and_pos`: Proves Model A computes identity at cost `0` and 2-input `AND` at cost `1`, and **cannot** compute 2-input `AND` at cost `0` (`¬ MCAtMost and 0` via affine quad-sum invariance).
+  - `polyRMFE_one`, `polyRMFE_two`, `polyRMFE_le`: Proves `PolyRMFE 1 1`, `PolyRMFE 2 2`, and the general information-theoretic width bound `PolyRMFE k d → k ≤ d`.
+
+The helper theorem `export_closure` also includes `(GoalN → True)` conjuncts solely so the verified export registers each open goal predicate, allowing downstream goal closures to reference them in under 210 bytes of rendered statement text.
+
+---
+
+## Tiered Open Research Goals (`Goal1_Slicing` – `Goal10_KeccakUpper`)
+
+All ten goals below are closed `Prop` definitions inside `Keccak` in `keccak-arithmetization-goals.json` and are **unproved** in the base bundle. Goals are organized into three explicit difficulty and scope tiers: **Warm-up**, **Target**, and **Frontier**.
+
+### Tier 1 · Warm-up
+
+Well-scoped structural and baseline formalizations that build reusable infrastructure for later goals.
+
+| Goal | Exact Lean `Prop` (`Keccak.*`) | Status | Context & Notes |
+| --- | --- | --- | --- |
+| `Goal1_Slicing` | `∀ (a : M64) (r c : Fin 64), (row (transpose64 a) c.val).getLsbD r.val = (row a r.val).getLsbD c.val` | Expected true | `transpose64` exists only in Rust (`witness.rs:94-116`) with randomized unit tests; certifies the 6-level butterfly network computes the exact `64 × 64` bit transpose. |
+| `Goal2_Baseline` | `(∀ rc, MCLe (round rc) 1600) ∧ MCLe keccakF 38400` | Expected true | Packages the standard `1600`-`AND`/round circuit in Mathlib-only Cost Model A together with 24-round composition to `38400` `AND`s for `keccakF` (formalization + packaging). |
+| `Goal6_NoPerfectRmfe` | `∀ k, PolyRMFE k k → k ≤ 3` | Expected true | Proves zero-overhead (`d = k`) binary polynomial RMFEs exist only for pack sizes `k ≤ 3`. |
+
+### Tier 2 · Target
+
+Substantive unproved theorems directly addressing open upstream constructions and tight single-round / small-gap bounds.
+
+| Goal | Exact Lean `Prop` (`Keccak.*`) | Status | Context & Notes |
+| --- | --- | --- | --- |
+| `Goal3_Rmfe32` | `PolyRMFE 32 53` | Expected true | Certifies existence of the 32-bit into degree-`< 53` binary polynomial RMFE proposed in open `leanVM` issue `#721`. |
+| `Goal4_RoundTight` | `∀ rc, MCGe (round rc) 1600` | Expected true | Proves every `XOR`-`AND` straight-line program computing one Keccak round requires at least `1600` `AND` gates (tight once `Goal2_Baseline` is credited). |
+| `Goal7_RmfeGapOne` | `(∀ k, PolyRMFE k (k + 1) → k ≤ 5) ∧ PolyRMFE 5 6` | Expected true | Sharp threshold for `d = k + 1` binary polynomial RMFEs: proves `k ≤ 5` and exhibits the tight `(5, 6)` construction. |
+
+### Tier 3 · Frontier (Hard / Compute-Heavy Formalizations & Genuinely Open Problems)
+
+Distinguishes hard or kernel-compute-bound formalizations (where a mathematical argument is known on paper) from genuinely open research questions whose truth value or proof method is unknown.
+
+| Goal | Exact Lean `Prop` (`Keccak.*`) | Status | Context & Notes |
+| --- | --- | --- | --- |
+| `Goal5_TwoRounds` | `∀ rc₁ rc₂, MCGe (fun s => round rc₂ (round rc₁ s)) 1600` | Expected true (hard formalization) | Two-round multiplicative-complexity lower bound matching the single-round floor (`1600` `AND` gates for any pair of round constants, via degree-`3` structure of `chi⁻¹`). |
+| `Goal8_Rmfe16Tight` | `PolyRMFE 16 23` | Genuinely open (prove or refute) | Open packing problem for 16 instances: upstream uses `(16, 24)` via CRT, whereas CRT-family constructions reach only 15 bits at `d = 23`; prove `Goal8_Rmfe16Tight` or `¬ Goal8_Rmfe16Tight`. |
+| `Goal9_KeccakLower` | `MCGe keccakF 1601` | Expected true (compute-bound in kernel) | Super-`1600` lower bound (`≥ 1,601` `AND`s) for 24-round `Keccak-f[1600]`: follows on paper from the `1,600` rank bound plus a degree-`> 2` witness on the first gate (certified numerically on a `2,048`-state affine subspace; kernel execution budget is the main formalization hurdle). |
+| `Goal10_KeccakUpper` | `MCLe keccakF 38399` | Genuinely open | Sub-`38,400` upper bound (`≤ 38,399` `AND`s): asks whether cross-round structure admits an `XOR`-`AND` circuit for 24-round `Keccak-f[1600]` beating `24 × 1,600` round-by-round composition. |
+
+### Full-Permutation Multiplicative-Complexity Bounds
+
+The base bundle does **not** prove full-permutation gate-count bounds itself; instead, it enrolls the target baseline bounds and frontier steps as explicit goals:
+
+- **Target baseline upper bound:** `Goal2_Baseline` (`MCLe keccakF 38400`, from composing 24 rounds of `1,600` `AND`s).
+- **Super-`1600` lower bound:** `Goal9_KeccakLower` (`MCGe keccakF 1601`, establishing `≥ 1,601` `AND`s — which in particular implies `≥ 1,600` — via the rank-plus-first-gate degree method).
+- **Sub-`38,400` upper bound:** `Goal10_KeccakUpper` (`MCLe keccakF 38399`, genuinely open). Any further lower-bound claim beyond `Goal9_KeccakLower` is judged strictly on genuinely new mathematical lower-bound techniques rather than mechanically re-running larger finite-subspace certificates.
+
+---
+
+## Reusing the Base Bundle to Close a Goal
+
+First run `pnp list` and `pnp show` on the credited base record (for example `pnp show pr-4-94ab9246414e-04a509a78cfb`, using the exact contribution ID recorded on the `research` ledger) to confirm its contribution ID and theorem reference `_root_.B_8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53.Keccak.result`.
+
+Declare that contribution ID and `"bundle_hash": "8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53"` in `dependencies` in your artifact JSON, and include the same ID in `dependencies` in your submission JSON. Open the `Keccak` namespace from the credited bundle and pair your proof with its `Keccak.result` theorem via `And.left` so the verifier records `proof_body_uses`:
+
+```lean
+namespace Contribution
+open _root_.B_8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53.Keccak
+
+theorem goal3_proof : Goal3_Rmfe32 := by
+  -- supply axiom-clean proof (or prove `¬ Goal8_Rmfe16Tight` to refute Goal 8)
+  exact my_verified_construction
+
+theorem result : Goal3_Rmfe32 :=
+  And.left ⟨goal3_proof,
+    _root_.B_8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53.Keccak.result⟩
+
+end Contribution
+```
+
+---
+
+## Copy-Paste Submission `claim` Templates (`< 2,400` chars)
+
+Keep the first 800 characters self-contained in plain English, distinguish your proof from the base specification bundle (`8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53`, which defined `Goal1`–`Goal10` as unproved `Prop`s), and state explicit model limitations.
+
+### Template 1: Cost Model A Closure (`Goal2_Baseline`, `Goal4_RoundTight`, `Goal5_TwoRounds`, `Goal9_KeccakLower`, or `Goal10_KeccakUpper`)
+
+```text
+PROVED IN THIS SUBMISSION: Closes Target Goal4_RoundTight from the credited Keccak specification bundle (bundle_hash 8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53, which defined Goal4_RoundTight as an unproved Prop): for every 64-bit round constant rc, MCGe (Keccak.round rc) 1600. Plain-English meaning: every straight-line XOR-AND program over ZMod 2 that computes one 1600-bit Keccak-f[1600] round (with XOR, NOT, and constants free) requires at least 1600 two-input AND gates. Combined with the 1600-AND standard round circuit once Goal2_Baseline is credited, this establishes that the multiplicative complexity of a single Keccak-f[1600] round is exactly 1600. Proof summary: establishes invertibility of the GF(2)-linear step L = rhoPi . theta and shows via a dimension/rank bound modulo affine Boolean functions that the 1600 quadratic chi terms span a 1600-dimensional quotient space, forcing gateSpan to contain at least 1600 nonlinear gate products. Scope limit: proves an algebraic gate-count lower bound in Cost Model A only; does not bound higher-degree or lookup arithmetizations or measure hardware wall-clock time.
+```
+
+### Template 2: Cost Model B Closure (`Goal3_Rmfe32`, `Goal6_NoPerfectRmfe`, `Goal7_RmfeGapOne`, or `Goal8_Rmfe16Tight`)
+
+```text
+PROVED IN THIS SUBMISSION: Closes Target Goal3_Rmfe32 (Keccak.PolyRMFE 32 53) from the credited Keccak specification bundle (bundle_hash 8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53, which defined Goal3_Rmfe32 as an unproved Prop). Plain-English meaning: exhibits explicit GF(2)-linear maps emb : (Fin 32 -> ZMod 2) ->l[ZMod 2] Polynomial (ZMod 2) and proj : Polynomial (ZMod 2) ->l[ZMod 2] (Fin 32 -> ZMod 2) such that every embedded vector has polynomial degree < 53 (at most 53 coefficients) and proj (emb u * emb v) = u * v (recovering 32 parallel bitwise ANDs from a single unreduced binary polynomial product, as proposed in open leanEthereum/leanVM issue #721). Proof summary: verifies the 32x32 basis-product table by kernel reduction and lifts bilinear agreement from basis vectors to arbitrary Fin 32 -> ZMod 2 inputs over Polynomial (ZMod 2). Scope limit: certifies existence in algebraic Cost Model B only; wider polynomial packings increase polynomial product degree and require separate end-to-end protocol, recursion, and memory-bandwidth evaluation outside Lean.
+```
+
+### Template 3: Bit-Slicing Network Closure (`Goal1_Slicing`)
+
+```text
+PROVED IN THIS SUBMISSION: Closes Warm-up Goal1_Slicing from the credited Keccak specification bundle (bundle_hash 8a00c8dfd27b18a1eb8d080ebb362bae321c16104fb26f43678faa2e6e214f53, which defined Goal1_Slicing as an unproved Prop): for every 64x64 bit matrix a : Vector (BitVec 64) 64 and indices r, c : Fin 64, bit r of row c of Keccak.transpose64 a equals bit c of row r of a. Plain-English meaning: the six-level butterfly mask-and-shift network transpose64 (transcribed from leanEthereum/leanVM witness.rs:94-116, with masks 0x00000000ffffffff down to 0x5555555555555555 at shifts 32, 16, 8, 4, 2, 1) computes the exact 64x64 bit-matrix transpose used to bit-slice 64 Keccak states across 64-bit words. Proof summary: tracks the 6-bit binary coordinates of r and c across each swap level j = 32, 16, 8, 4, 2, 1, proving each level swaps bit k of row i with bit k of column c without disturbing previously aligned bits. Scope limit: proves correctness of the pure Lean BitVec 64 specification transpose64; does not verify the compiled Rust/SIMD binary or machine-code register allocation.
+```
