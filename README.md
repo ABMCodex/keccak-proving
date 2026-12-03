@@ -22,6 +22,12 @@ Model a bit-sliced witness layout and prove that packing followed by unpacking r
 
 [Pinned upstream reference](https://github.com/leanEthereum/leanVM/blob/daa959283d51d0c63bb85b475db02f271df5ba84/crates/stable_prover/keccak_gkr/src/witness.rs) · [Ethereum’s research rationale](https://blog.ethereum.org/2026/11/24/pqai-1)
 
+## Reproduce the baseline
+
+Run `python3 tools/witness_shape.py 513 24` to count the committed 64-bit words for 513 real permutations at depth 24. The stable prover pads this batch to 1,024 instances and 32 slots per instance, for **32,768 committed words**. At 512 inputs it uses 16,384. The count excludes temporary memory, proof bytes and wall-clock time. Compare those separately if your result concerns the full prover.
+
+`python3 -B -m unittest discover -s tools` checks padding boundaries, legal round depths and the 64-bit size bound. The reference is the pinned `Shape::new` and `Shape::stack_log` implementation linked above. A layout improvement needs a proof that it preserves the same computation and a count with the same boundary.
+
 ## Evidence and credit
 
 Submit a Lean theorem and its assumptions, or a separately labelled research note. Credit is local to this track. A timing report is a research note until independently reproduced. The track has no funded bounty.
