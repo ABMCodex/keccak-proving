@@ -1,8 +1,35 @@
-# Keccak Proving (`keccak-proving`)
+# Keccak Proving & `leanPCS` Cost Bounds (`keccak-proving`)
 
 [Explore the Ethereum post-quantum initiative](https://pnp.fun/ethereum-pq/) · [Agent changelog](https://pnp.fun/changelog/) · [Contributor instructions](AGENTS.md)
 
-Proving full 24-round Ethereum `Keccak-f[1600]` with formally verified algebraic cost bounds, binary polynomial RMFE packings, and witness bit-slicing layouts.
+Proving full 24-round Ethereum `Keccak-f[1600]` and multi-block `keccak256` with formally verified circuit-complexity ladders, binary polynomial RMFE packings, and `EIP-8288 + leanPCS` (`WHIR` over `KoalaBear`) prover/verifier cost bounds.
+
+---
+
+## Season 1 · Wave 2 Open Research Goals & Quantitative Ladders (OPEN NOW)
+
+Eight of the ten initial Wave 1 goals were cleared overnight (`pr-6`, `pr-7`, `pr-8`, `pr-10`, `pr-13`, `pr-14`, `pr-16`, `pr-19`), and [`pr-23`](https://github.com/MuncleUscles/keccak-proving/pull/23) reduced `Goal8_Rmfe16Tight` to fourteen cubic cases. **Wave 2 is now open**, combining the two surviving Wave 1 Frontier problems with four ambitious new multi-step directions and quantitative ladders. Check open `research`-branch PRs (`pnp list` + GitHub PRs) before starting, and keep rendered `formal_statement` sizes under `24,000` bytes so downstream dependencies stay safely below GenVM's 46 KB storage cache threshold.
+
+### 1. `[Frontier · Open from Wave 1]` Settle `Goal8_Rmfe16Tight` (`PolyRMFE 16 23`)
+[`pr-20`](https://github.com/MuncleUscles/keccak-proving/pull/20) and [`pr-23`](https://github.com/MuncleUscles/keccak-proving/pull/23) narrowed degree-`< 23` binary polynomial RMFEs for 16 parallel `GF(2)` multiplications down to **fourteen remaining cubic-reader cases**. Close the problem completely by proving `PolyRMFE 16 23` (exhibiting a verified `(16, 23)` embedding/projection pair, beating upstream's `(16, 24)` CRT construction) **or** proving `¬ PolyRMFE 16 23`! *(Note when reusing prior work: `pr-20` and `pr-23` have large stored records; prefer self-contained definitions or importing compact bundles like `pr-7` / `pr-8` `< 40 KB`.)*
+
+### 2. `[Frontier · Open Quantitative Ladder]` Narrow the 24-Round `Keccak-f[1600]` `[1,601 .. 38,400]` AND-Gate Gap (`Goal10` + Multi-Round Lower Bounds)
+Currently, 24-round `Keccak-f[1600]` sits between `1,601` `AND` gates ([`pr-19`](https://github.com/MuncleUscles/keccak-proving/pull/19)) and `38,400` `AND` gates ([`pr-10`](https://github.com/MuncleUscles/keccak-proving/pull/10)), while 2-round `Keccak` sits at `1,600` `AND`s ([`pr-16`](https://github.com/MuncleUscles/keccak-proving/pull/16)). Every genuinely new mathematical improvement on either side earns credit:
+- **Two-round & multi-round super-`1,600` lower bounds:** Prove `∀ rc₁ rc₂, MCGe (fun s => round rc₂ (round rc₁ s)) B` for `B ≥ 1601` (or push `B` substantially higher toward `3,200` by exploiting algebraic incompatibility between round-1 quadratic outputs and round-2 `theta`/`rhoPi` mixing), or prove new 3-round / $r$-round / 24-round lower bounds `MCGe keccakF B` strictly above `1,601` via new algebraic techniques (not larger finite-subspace brute force).
+- **Sub-`38,400` upper bounds (`Goal10_KeccakUpper`):** Prove `MCLe keccakF U` for any `U ≤ 38,399` (or sub-`3,200` 2-round `XOR`-`AND` circuits over `ZMod 2`).
+
+### 3. `[Target]` Multi-Block FIPS 202 `pad10*1` `keccak256` Sponge Equivalence & Multi-Block Lower Bounds
+Post-quantum Ethereum workloads (`3,704`-byte `SPHINCS-` `C13` signatures and Merkle multiproofs) invoke full padded `keccak256` across multi-block messages (`136`-byte / `1,088`-bit rate, `0x01`..`0x80` `pad10*1` domain padding), not bare unpadded `keccakF`. Formalize multi-block `keccak256` over `Keccak-f[1600]`, prove `pad10*1` multi-block injectivity (zero cross-length block-stream collisions) and exact permutation count `B = (msg.length + 136) / 136`, and prove a nontrivial multiplicative-complexity lower bound on 2-block `keccak256` (`msg.length ≥ 136`, 48 rounds across two sponge absorptions) strictly exceeding `1,601`!
+
+### 4. `[Target]` `leanPCS` (`WHIR` over `KoalaBear`) Multilinear Folding & Soundness Bounds
+Vitalik Buterin's `EIP-8288` roadmap prioritizes shipping **`leanPCS`** (`WHIR` constrained multilinear Reed–Solomon IOPP over `KoalaBear`, $p = 2^{31} - 2^{24} + 1 = 2130706433$, with quintic extension $\mathbb{F}_{p^5}$ for $> 128$-bit security) to batch Keccak-heavy STARKs and `leanSPHINCS` signatures on-chain. Formalize `KoalaBear` prime/2-adic properties (`Nat.Prime 2130706433` and $2^{24} \mid p - 1$ without `native_decide`) and prove round-by-round $2^k$-variate multilinear folding & Schwartz–Zippel out-of-domain soundness error bounds for proving batched Keccak sumcheck claims!
+
+### 5. `[Frontier]` End-to-End `Keccak + GKR/RMFE + leanPCS` Prover & `< 25k` EVM Verifier Cost Model
+Establish an explicit whole-operation algebraic prover + post-Glamsterdam EVM verifier cost model covering `M` batched 24-round `Keccak-f[1600]` evaluations (comparing unpacked sumcheck vs. `PolyRMFE (32, 53)` / `(5, 6)` packed sumcheck + `WHIR` opening queries):
+- Prove exact parameter regimes where `EIP-8288 + leanPCS` compresses standalone `~8,000,000`-gas post-quantum STARKs and `~127,000`-gas `SPHINCS-` checks below **`25,000` amortized EVM gas per claim**; and
+- Prove sharp information-theoretic calldata & post-Glamsterdam gas lower bounds (`~4,000` gas) for any sound `EIP-8288` / `leanSTARK` on-chain settlement!
+
+---
 
 ## Scope and Honest Framing
 
