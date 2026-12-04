@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-22-446daf5f086e-2c25e869bf77",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-16-5f65bfbe71a1-ec8b5da9a765",
+            "points": "80",
+            "reason": "Substantive reuse of the earlier sparse lifted inputs and two-round polar projection: the downstream proof uses their annihilation of affine input signals and unit-coordinate responses on final outputs, then proves that these same probes annihilate the first-round state. This supplies the final-output block of the joint dimension certificate proving the 1600+r bound. Replacing this specialized certificate would require substantial mathematical reconstruction, not a routine infrastructure substitution. The inherited one-round circuit witnesses also support the matching upper bound, but receive no separate or recursive award."
+          }
+        ],
+        "reason": "Award two bands, totaling 80 points from the existing 120-point reserve. The reuse goes beyond citations, imports, or known general dimension machinery. The earlier final-output lower bound and the downstream joint-readout tradeoff are distinct mathematical results; the evidence does not indicate artificial splitting, circular attribution, or duplicate impact awards. The downstream contribution supplies the new intermediate-state cancellation and joint argument, so unusually strong impact warranting band3 is not established. Return the remaining 40 reserve points to the downstream contributor; the 480-point upfront payout remains unchanged."
+      },
       "dependencies": [
         "pr-16-5f65bfbe71a1-ec8b5da9a765"
       ],
       "report": "reports/pr-22-446daf5f086e-2c25e869bf77.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47282889083",
-      "updatedAt": "2026-12-04T07:00:15.172Z",
+      "updatedAt": "2026-12-04T07:00:21.153Z",
       "commentId": 7403676919,
       "needsResume": true
     },
