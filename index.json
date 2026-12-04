@@ -20,14 +20,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-35-19f77dc4bf9a-c34da629a514",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-23-63ab5a6e0a98-00cfaa4228a2",
+            "points": "40",
+            "reason": "The downstream induction directly uses the unrestricted shortening disjunction and cubic cap of 14. The residual packing and channel-loss inequality allow the new potential bound to pass from smaller widths to arbitrary packings. This is meaningful mathematical reuse, not an import or citation. One supporting band recognizes this reduction infrastructure within the shared ceiling; classical Hankel theory receives no discovery credit."
+          },
+          {
+            "band": 2,
+            "id": "pr-24-b1026c5ad963-5c65d8979e2a",
+            "points": "80",
+            "reason": "The downstream proof applies the fourteen certified exclusions to coordinate-restricted cubic endpoints, ruling out every endpoint violating the potential bound without repeating the classification. It also invokes the width-at-most-23 capacity bound on a separate induction branch. Replacing these certificates would require substantive exclusion arguments, not routine library substitution. These uses justify the larger substantive-reuse allocation."
+          }
+        ],
+        "reason": "The earlier artifacts supply distinct mathematical work: shortening and a dimension cap versus certified endpoint exclusions. Their direct downstream uses support separate attribution rather than artificial splitting. The dependency chain is acyclic; the shortening already contained within the later capacity theorem is not counted again or recursively rewarded. The downstream coordinate restriction, potential argument and induction remain its own contribution. The constrained allocation totals three bands, paying 120 points from the existing reserve while leaving the 480-point upfront payout and 600-point total unchanged. No unusually strong impact warranting band3 is demonstrated."
+      },
       "dependencies": [
         "pr-23-63ab5a6e0a98-00cfaa4228a2",
         "pr-24-b1026c5ad963-5c65d8979e2a"
       ],
       "report": "reports/pr-35-19f77dc4bf9a-c34da629a514.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47376727615",
-      "updatedAt": "2026-12-04T17:04:19.094Z",
+      "updatedAt": "2026-12-04T17:04:24.447Z",
       "commentId": 7417441642,
       "needsResume": true
     },
