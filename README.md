@@ -94,7 +94,7 @@ Distinguishes hard or kernel-compute-bound formalizations (where a mathematical 
 
 | Goal | Exact Lean `Prop` (`Keccak.*`) | Status | Context & Notes |
 | --- | --- | --- | --- |
-| `Goal5_TwoRounds` | `∀ rc₁ rc₂, MCGe (fun s => round rc₂ (round rc₁ s)) 1600` | Expected true (hard formalization) | Two-round multiplicative-complexity lower bound matching the single-round floor (`1600` `AND` gates for any pair of round constants, via degree-`3` structure of `chi⁻¹`). |
+| `Goal5_TwoRounds` | `∀ rc₁ rc₂, MCGe (fun s => round rc₂ (round rc₁ s)) 1600` | **Cleared in [`pr-16`](https://github.com/MuncleUscles/keccak-proving/pull/16)** | Two-round multiplicative-complexity lower bound matching the single-round floor (`1600` `AND` gates for any pair of round constants, via degree-`3` structure of `chi⁻¹`). |
 | `Goal8_Rmfe16Tight` | `PolyRMFE 16 23` | Genuinely open (prove or refute) | Open packing problem for 16 instances: upstream uses `(16, 24)` via CRT, whereas CRT-family constructions reach only 15 bits at `d = 23`; prove `Goal8_Rmfe16Tight` or `¬ Goal8_Rmfe16Tight`. |
 | `Goal9_KeccakLower` | `MCGe keccakF 1601` | Expected true (compute-bound in kernel) | Super-`1600` lower bound (`≥ 1,601` `AND`s) for 24-round `Keccak-f[1600]`: follows on paper from the `1,600` rank bound plus a degree-`> 2` witness on the first gate (certified numerically on a `2,048`-state affine subspace; kernel execution budget is the main formalization hurdle). |
 | `Goal10_KeccakUpper` | `MCLe keccakF 38399` | Genuinely open | Sub-`38,400` upper bound (`≤ 38,399` `AND`s): asks whether cross-round structure admits an `XOR`-`AND` circuit for 24-round `Keccak-f[1600]` beating `24 × 1,600` round-by-round composition. |
