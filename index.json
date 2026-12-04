@@ -20,13 +20,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-19-f80dc2b950c2-d6c4de0693d7",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-aa398be78c2d-f6c115ff234a",
+            "points": "46",
+            "reason": "Substantive proof-body reuse is demonstrated: the downstream proof establishes agreement of its packed rounds with the earlier permutation semantics, uses the earlier gateSpan and MCAtMost definitions in its first-gate and dimension arguments, and directly applies the earlier certified 38,400-gate bound for the interval's upper endpoint. This is useful but replaceable formal infrastructure for known Keccak mathematics, not discovery credit. These uses receive one combined award rather than separate awards for definitions, semantics and the upper bound."
+          }
+        ],
+        "reason": "Award one band, paying 46 points from the existing 140-point reserve. The earlier artifact supports the proof meaningfully, but does not supply the new sampled spanning certificate or establish the 1,601-gate lower bound. Its standard semantics and conventional upper bound do not justify a higher band. The evidence shows a genuine upper-bound construction followed by a distinct lower-bound argument, not artificial splitting or circular attribution; the reused upper endpoint receives no duplicate discovery credit. Return the remaining 94 reserve points to the downstream contributor, leave the 560-point upfront payout unchanged, and issue no additional points or recursive propagation."
+      },
       "dependencies": [
         "pr-10-aa398be78c2d-f6c115ff234a"
       ],
       "report": "reports/pr-19-f80dc2b950c2-d6c4de0693d7.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47270934255",
-      "updatedAt": "2026-12-04T05:30:47.966Z",
+      "updatedAt": "2026-12-04T05:30:53.741Z",
       "commentId": 7401934900,
       "needsResume": true
     },
