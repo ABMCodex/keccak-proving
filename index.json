@@ -49,9 +49,9 @@
       ],
       "report": "reports/pr-35-19f77dc4bf9a-c34da629a514.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47376727615",
-      "updatedAt": "2026-12-04T17:05:59.572Z",
+      "updatedAt": "2026-12-04T17:06:05.367Z",
       "commentId": 7417441642,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-20-0a1d06fd2542-d8a32ac11a30",
