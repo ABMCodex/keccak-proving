@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-42-7b5cc7f5304b-40b3c340701e",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-16-5f65bfbe71a1-ec8b5da9a765",
+            "points": "66",
+            "reason": "The downstream proof uses PR 16 in its proof body in several substantive ways, which is more than a citation. It imports linearStep, linear_add, linear_zero, liftInput, lift_ok and read_rot from the TwoRounds bundle. The surjectivity of the linear step (lift_ok) supplies the preimages that connect the sampled first-chi cube inputs to real 1,600-bit states, and linear_add and linear_zero are used to prove that the lifted cube selections agree with the original ones (lifted). The final theorem also calls TwoRounds.result for the 1,600-AND one-round comparison, which places the six-gate gap in the same model. These items are load-bearing in the three-round argument and the formalization relies on them directly. They are not splitting artifacts, and there is no circular attribution or duplication. The downstream work adds its own eighth-difference, packed-word and degree machinery, so the reuse is well-supported infrastructure and not discovery credit. The linear-layer surjectivity and additivity could in principle be re-proved, which keeps this below band 3. Band 2 is appropriate, and the allocation stays within the three-band ceiling."
+          }
+        ],
+        "reason": "Only the one listed eligible dependency, PR 16, has verified proof-body use. Its linear-step surjectivity, additivity and one-round comparison witness are substantively reused in the downstream three-round theorem, which merits band 2. The reuse is not replaceable by mere citation, but the underlying methods are known infrastructure and not unusually strong demonstrated impact. The remaining reserve is not spent."
+      },
       "dependencies": [
         "pr-16-5f65bfbe71a1-ec8b5da9a765"
       ],
       "report": "reports/pr-42-7b5cc7f5304b-40b3c340701e.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47413395480",
-      "updatedAt": "2026-12-04T20:23:14.794Z",
+      "updatedAt": "2026-12-04T20:23:20.400Z",
       "commentId": 7422585181,
       "needsResume": true
     },
