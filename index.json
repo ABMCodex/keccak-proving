@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Bound the AND cost of exposing intermediate Keccak data across two rounds",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-16-5f65bfbe71a1-ec8b5da9a765"
+      ],
       "report": "reports/pr-22-446daf5f086e-2c25e869bf77.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47282889083",
-      "updatedAt": "2026-12-04T06:48:02.560Z",
+      "updatedAt": "2026-12-04T06:48:08.187Z",
       "commentId": 7403676919,
       "needsResume": true
     },
