@@ -20,13 +20,29 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-24-b1026c5ad963-5c65d8979e2a",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-23-63ab5a6e0a98-00cfaa4228a2",
+            "points": "120",
+            "reason": "The downstream proof directly uses this verified result to reduce a hypothetical width-23 packing to one of fourteen smaller cubic-reader cases. That reduction is a substantive, necessary part of the argument; the downstream result then supplies the new case exclusions. This is meaningful reuse beyond routine infrastructure, but the earlier artifact does not itself exclude the residual cases or establish the final bound, so the evidence does not justify the highest band."
+          }
+        ],
+        "reason": "The downstream proof-body use of the earlier reduction is verified and mathematically consequential. The allocation recognizes that contribution without duplicating credit for the downstream case-exclusion work."
+      },
       "dependencies": [
         "pr-23-63ab5a6e0a98-00cfaa4228a2"
       ],
       "report": "reports/pr-24-b1026c5ad963-5c65d8979e2a.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47303172895",
-      "updatedAt": "2026-12-04T09:31:45.729Z",
+      "updatedAt": "2026-12-04T09:31:51.914Z",
       "commentId": 7406807974,
       "needsResume": true
     },
