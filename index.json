@@ -20,13 +20,29 @@
       "impactReserve": "160",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-14-69033edbeea3-7fbd822cea83",
+        "status": "provisional",
+        "budget": 160,
+        "band_points": 53,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-8-9340210b8d2c-c3cfae96e01c",
+            "points": "106",
+            "reason": "The downstream proof applies the earlier four-consecutive-monomial obstruction at starting exponent zero to obtain a missing monomial among 1, X, X² and X³. Its complement argument adjoins that monomial, proves the extended coefficient map bijective, and obtains the nonzero parity check needed for the seven-coefficient collision argument at every k ≥ 6. This is substantive reuse of a mathematical obstruction beyond routine infrastructure. Although the earlier obstruction has a short elementary proof and could be reproved locally, its demonstrated structural role supports band2. Band3 is unwarranted: the downstream contribution supplies the new uniform extension argument, collision certificates and attaining construction."
+          }
+        ],
+        "reason": "Award two bands, totaling 106 points from the existing 160-point reserve; return the remaining 54 points to the downstream contributor. The upfront 640-point payout remains unchanged, and the fixed total remains 800 points. The earlier perfect-width result and the downstream gap-one result address distinct bounds, and the demonstrated dependency runs from the earlier obstruction to the later proof without circular attribution. Count the missing-monomial and parity-check steps as one connected reuse, with no duplicate allocation for imported definitions, adapted finite coefficient arguments, or the earlier classical interpolation construction. The evidence supports substantive impact but does not justify spending the third band. Identity and account arrangements have no bearing on this allocation, and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-8-9340210b8d2c-c3cfae96e01c"
       ],
       "report": "reports/pr-14-69033edbeea3-7fbd822cea83.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47250946017",
-      "updatedAt": "2026-12-04T02:44:38.966Z",
+      "updatedAt": "2026-12-04T02:44:44.141Z",
       "commentId": 7398851941,
       "needsResume": true
     },
