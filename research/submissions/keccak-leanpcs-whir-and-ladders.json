@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Wave 2 keccak256 pad10*1 sponge, leanPCS (WHIR/KoalaBear) + RMFE/GKR + EIP-8288 bounds, and ladders",
+  "claim": "PROVED IN KeccakWhir.result: Self-contained 24-round FIPS 202 Keccak-f[1600] + rate-136 pad10*1 keccak256 + >=128-bit GKR/RMFE + leanPCS (WHIR over KoalaBear^5) + EIP-8288 specification proving: (a) pad10star1_injective, padBlocks_injective, and (padBlocks msg).length = (msg.length + 136) / 136; (b) in-kernel base-3 order certificate for Nat.Prime koalaBearPrime (2^31 - 2^24 + 1 = 2130706433), 2^24 | (koalaBearPrime - 1), and koalaBearPrime^5 > 2^154; (c) >30x (32,53)-RMFE roundMuls reduction and strict whirProverCost savings across 32*M permutations; and (d) EIP-8288 + WHIR gas compression on stdWhir (<25,000 gas/claim and >320x vs 8,000,000 STARK gas for M >= 80). Closure (KeccakWhir.ec) verifies rc_length, keccak256_empty (0xc5d246..a470), stdWhir_bytes (89,024 B), and blk2, and exports Ladder_TwoRoundSuperLinear, Ladder_Keccak24Lower, Ladder_Keccak24Upper, GoalW2_Rmfe16Tight, GoalW2_WhirFoldSoundness, and GoalW2_MultiBlockKeccakLower. Wave 1 PRs (pr-6..pr-23) are not re-claimed.",
+  "novelty": "Formalizes multi-block rate-136 pad10*1 keccak256 (injectivity, block count, empty KAT), proves KoalaBear primality in-kernel, proves >30x (32,53)-RMFE and <25,000 EIP-8288 + WHIR gas/claim bounds (M >= 80), and exports six Wave 2 ladders.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 202, XKCP, Ethereum Yellow Paper",
+      "relationship": "24-round Keccak-f[1600] and rate-136 pad10*1 keccak256."
+    },
+    {
+      "reference": "leanEthereum/leanVM @ d3228718, leanPCS, KoalaBear, WHIR (2024/1586), EIP-8288",
+      "relationship": "Keccak GKR + (32,53) RMFE, KoalaBear WHIR, and 8M vs <25k gas model."
+    },
+    {
+      "reference": "Wave 1: pr-6 (transpose64), pr-7 (PolyRMFE 32 53), pr-8 (k<=3), pr-10 (38,400), pr-13 (1,600 1-rnd), pr-14 ((5,6)), pr-16 (1,600 2-rnd), pr-19 (1,601 24-rnd), pr-20, pr-22, pr-23",
+      "relationship": "Credited Wave 1 theorems; none re-claimed."
+    }
+  ],
+  "research_direction": "Multi-block pad10*1 keccak256, leanPCS WHIR/KoalaBear + RMFE/GKR + EIP-8288 bounds, and Wave 2 ladders",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/d3228718029c792de015f75f469624ba2ac8f080",
+        "title": "leanEthereum/leanVM and leanPCS WHIR",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Keccak GKR + (32,53) RMFE and KoalaBear WHIR parameters.",
+        "priority_evidence": "Pinned commit; no Lean 4 pad10*1, KoalaBear, or EIP-8288 proofs."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/1586",
+        "title": "WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "2^k-to-1 RS folding in GoalW2_WhirFoldSoundness.",
+        "priority_evidence": "2024 ePrint / EUROCRYPT 2025."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pulls?q=is%3Apr+is%3Amerged",
+        "title": "Wave 1 PRs (pr-6, pr-7, pr-8, pr-10, pr-13, pr-14, pr-16, pr-19, pr-20, pr-22, pr-23)",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Wave 1 AND/RMFE bounds; Wave 2 adds sponge, WHIR/EIP-8288, and ladders.",
+        "priority_evidence": "Settled Season 1 ledger."
+      }
+    ],
+    "discovery_basis": "Mathlib-only Lean 4 Wave 2 anchor proving pad10*1 injectivity, KoalaBear primality, RMFE/WHIR/EIP-8288 bounds, and six ladders."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-leanpcs-whir-and-ladders.json",
+    "reproduce": "pnp check research/submissions/keccak-leanpcs-whir-and-ladders.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F",
+    "contributions": "Proved pad10*1 keccak256 injectivity/block-count, KoalaBear primality, WhirKeccakParams RMFE/WHIR/EIP-8288 bounds, and six Wave 2 ladders."
+  },
+  "limitations": "Models algebraic sumcheck multiplications, witness words, WHIR proof bytes, and EIP-8288 gas at >=128-bit soundness; wall-clock timing, Rust/EVM equivalence, and Random Oracle Fiat-Shamir instantiation are excluded."
+}
