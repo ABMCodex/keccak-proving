@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-26-3a2601ad982b-6d674a0b8939",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-16-5f65bfbe71a1-ec8b5da9a765",
+            "points": "40",
+            "reason": "The downstream proof concretely reuses the earlier artifact's additive, surjective Keccak linear step to transport the chi-bank classification to the actual round, together with its bit/XOR and iota-shift lemmas. This is useful certified infrastructure, but the underlying linear-layer properties are known and replaceable. The earlier 1,600-gate theorem is used only to establish that a first gate exists; its specialized two-round pulse construction does not drive the new quadratic classification. Transitive one-round probes are not credited as a separate discovery by this artifact. These uses support one infrastructure band, not a stronger impact award."
+          }
+        ],
+        "reason": "Award 40 points from the existing 120-point reserve. The meaningful reuse is predominantly replaceable known infrastructure; neither the formal dependency nor the invocation of the earlier lower bound alone warrants additional bands. The evidence shows no circular attribution or artificial splitting requiring rejection, and inherited material is not separately rewarded. The remaining 80 reserve points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-16-5f65bfbe71a1-ec8b5da9a765"
       ],
       "report": "reports/pr-26-3a2601ad982b-6d674a0b8939.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47314664217",
-      "updatedAt": "2026-12-04T10:39:49.366Z",
+      "updatedAt": "2026-12-04T10:39:54.579Z",
       "commentId": 7408519373,
       "needsResume": true
     },
