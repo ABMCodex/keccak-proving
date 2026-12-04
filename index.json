@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Prove the exact 1,600-AND complexity of one Keccak round with sparse mixed-difference probes",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-13-e39b5ed8dd88-b151da09f12f.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47248526176",
-      "updatedAt": "2026-12-04T02:18:14.346Z",
+      "updatedAt": "2026-12-04T02:18:18.826Z",
       "commentId": 7398514196,
       "needsResume": true
     },
