@@ -76,7 +76,7 @@ Well-scoped structural and baseline formalizations that build reusable infrastru
 | --- | --- | --- | --- |
 | `Goal1_Slicing` | `∀ (a : M64) (r c : Fin 64), (row (transpose64 a) c.val).getLsbD r.val = (row a r.val).getLsbD c.val` | **Cleared in [`pr-6`](https://github.com/MuncleUscles/keccak-proving/pull/6)** | `transpose64` exists only in Rust (`witness.rs:94-116`) with randomized unit tests; certifies the 6-level butterfly network computes the exact `64 × 64` bit transpose. |
 | `Goal2_Baseline` | `(∀ rc, MCLe (round rc) 1600) ∧ MCLe keccakF 38400` | Expected true | Packages the standard `1600`-`AND`/round circuit in Mathlib-only Cost Model A together with 24-round composition to `38400` `AND`s for `keccakF` (formalization + packaging). |
-| `Goal6_NoPerfectRmfe` | `∀ k, PolyRMFE k k → k ≤ 3` | Expected true | Proves zero-overhead (`d = k`) binary polynomial RMFEs exist only for pack sizes `k ≤ 3`. |
+| `Goal6_NoPerfectRmfe` | `∀ k, PolyRMFE k k → k ≤ 3` | **Cleared in [`pr-8`](https://github.com/MuncleUscles/keccak-proving/pull/8)** | Proves zero-overhead (`d = k`) binary polynomial RMFEs exist only for pack sizes `k ≤ 3`. |
 
 ### Tier 2 · Target
 
