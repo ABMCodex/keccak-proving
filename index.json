@@ -13,7 +13,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Classify quadratic signals shared across a Keccak round and count high-degree AND gates in two rounds",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-26-3a2601ad982b-6d674a0b8939.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47314664217",
-      "updatedAt": "2026-12-04T10:36:45.973Z",
+      "updatedAt": "2026-12-04T10:36:51.084Z",
       "commentId": 7408519373,
       "needsResume": true
     },
