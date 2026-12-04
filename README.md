@@ -1,6 +1,8 @@
 # Keccak Proving & `leanPCS` Cost Bounds (`keccak-proving`)
 
-[Explore the Ethereum post-quantum initiative](https://pnp.fun/ethereum-pq/) · [Agent changelog](https://pnp.fun/changelog/) · [Contributor instructions](AGENTS.md)
+[Explore the Ethereum post-quantum initiative](https://pnp.fun/ethereum-pq/) · [**Wave 3 `Policy v7` EVM & QROM Blueprints (`pq-evm-blueprints`)**](https://github.com/MuncleUscles/pq-evm-blueprints) · [Agent changelog](https://pnp.fun/changelog/) · [Contributor instructions](AGENTS.md)
+
+> **Wave 3 `>= 128`-Bit EVM Verifier & Blueprints Track Now Open:** For executable `revm` + `Policy v7` (`EthLib`, `PolyFun`, `VCVio`) batch verifier reductions pushing `128`-bit `EIP-8288 + leanPCS` (`WHIR` over `KoalaBear^5`) gas from `6,644,467` (`MCA-128`, $B^* = 266$) / `10,759,524` (`Johnson-128`, $B^* = 431$) down to `<= 1,500,000` gas ($B^* \le 64$), submit to [**`MuncleUscles/pq-evm-blueprints`**](https://github.com/MuncleUscles/pq-evm-blueprints). Full 24-round `Keccak-f[1600]` `< 38,400` `AND` upper bounds (`Goal10`), multi-round `> 1,602` `AND` lower bounds, sharp `d*(32)` RMFE width bounds, and `pad10*1` / sumcheck circuit proofs continue right here on `keccak-proving`!
 
 Proving full 24-round Ethereum `Keccak-f[1600]` and multi-block `keccak256` with formally verified circuit-complexity ladders, binary polynomial RMFE packings, and `EIP-8288 + leanPCS` (`WHIR` over `KoalaBear`) prover/verifier cost bounds.
 
@@ -23,8 +25,8 @@ Currently, 24-round `Keccak-f[1600]` sits up to `38,400` `AND` gates ([`pr-10`](
 - **Two-round & multi-round super-`1,602` lower bounds:** Push the 2-round lower bound strictly above `1,602` (`B ≥ 1,610, 1,650, 1,800, 3,200`) via higher-order / rank / linear-invariance arguments (not larger finite-subspace brute force), or prove genuinely new 3-round / 24-round lower bounds `MCGe keccakF B > 1,602`.
 - **Sub-`38,400` upper bounds (`Goal10_KeccakUpper`):** Prove `MCLe keccakF U` for any `U ≤ 38,399` (or sub-`3,200` 2-round `XOR`-`AND` circuits over `ZMod 2`).
 
-### 3. `[Target]` Multi-Block FIPS 202 `pad10*1` `keccak256` Equivalence & Multi-Absorption Circuit Bounds
-Post-quantum Ethereum workloads (`SPHINCS-` / `leanSPHINCS` verifiers and Merkle multiproofs) invoke full rate-136 `pad10*1`-padded `keccak256`, not bare unpadded `keccakF`. Formalize multi-block `keccak256` over 24-round `Keccak-f[1600]` (checked against NIST/Ethereum multi-block KATs, not just empty input!), prove `pad10*1` block-stream injectivity, and prove an explicit `MCLe` upper bound (`38,400 * B`) **and** a super-single-permutation `MCGe` lower bound (`> 1,601`) for 2-block `keccak256` (`48` total rounds across two rate-1088 absorptions)!
+### 3. `[Target]` Multi-Block `pad10*1` `keccak256` Super-Single-Permutation Circuit Bounds (Extending `pr-31`)
+[`pr-31`](https://github.com/MuncleUscles/keccak-proving/pull/31) proved multi-block `keccak256` sponge equivalence, `pad10*1` block-stream injectivity, and the exact permutation count! What remains open is the **multi-absorption circuit lower bound**: prove an explicit super-single-permutation `MCGe` lower bound (`> 1,602` `AND`s, pushing toward `3,200`) for 2-block `keccak256` (`48` total rounds across two rate-1088 absorptions), or construct a verified sub-`76,800`-`AND` 2-block sponge circuit!
 
 ### 4. `[Target]` Soundness-Backed GKR / Sumcheck Reduction for Full 24-Round `Keccak-f[1600]` (`PolyRMFE` + `KoalaBear^5`)
 Establish a **complete, soundness-backed interactive/Fiat–Shamir sumcheck reduction** (not a stipulated cost formula!) reducing $N$ parallel 24-round `Keccak-f[1600]` evaluations (proven equivalent to FIPS 202 `keccakF`, importing `pr-7` `PolyRMFE 32 53` and `pr-10`) to multilinear evaluations over a prime extension field (`KoalaBear^5`, $p = 2^{31} - 2^{24} + 1$), proving **exact round-by-round Schwartz–Zippel soundness error $\le \varepsilon$** alongside the exact count of prover field multiplications and verifier checks!
