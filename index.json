@@ -20,13 +20,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-13-e39b5ed8dd88-b151da09f12f",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-aa398be78c2d-f6c115ff234a",
+            "points": "46",
+            "reason": "The downstream proof directly applies the earlier artifact's selected one-round upper-bound theorem to establish attainability at 1,600 AND gates. It also applies bound_iff to convert an arbitrary Bound witness into the gate-span formulation used by the new rank lower bound, and uses the pinned round semantics in its mixed-difference calculations. This is substantive reuse of checked infrastructure. However, the upper bound follows from the standard Keccak circuit, and the model equivalence is replaceable infrastructure; neither supplies the new coordinate-isolation argument or lower-bound discovery. These uses jointly justify one modest infrastructure band, without separate awards for the theorem, bridge, and definitions."
+          }
+        ],
+        "reason": "Award one band, paying 46 points from the downstream result's existing 140-point reserve. The earlier artifact independently establishes a conventional circuit upper bound, while the downstream artifact adds a distinct lower-bound proof; the supplied evidence supports meaningful reuse without circular attribution or artificial splitting. The unused 24-round construction earns no additional impact here, and overlapping uses within the single dependency are counted together. Identity and account arrangements play no role. The remaining 94 reserve points return to the downstream contributor, whose existing upfront payout of 560 remains unchanged. The fixed 700-point total budget is preserved, with no recursive propagation. The evidence does not justify bands 2 or 3."
+      },
       "dependencies": [
         "pr-10-aa398be78c2d-f6c115ff234a"
       ],
       "report": "reports/pr-13-e39b5ed8dd88-b151da09f12f.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47248526176",
-      "updatedAt": "2026-12-04T02:21:17.085Z",
+      "updatedAt": "2026-12-04T02:21:22.400Z",
       "commentId": 7398514196,
       "needsResume": true
     },
