@@ -85,7 +85,7 @@ Substantive unproved theorems directly addressing open upstream constructions an
 | Goal | Exact Lean `Prop` (`Keccak.*`) | Status | Context & Notes |
 | --- | --- | --- | --- |
 | `Goal3_Rmfe32` | `PolyRMFE 32 53` | **Cleared in [`pr-7`](https://github.com/MuncleUscles/keccak-proving/pull/7)** | Certifies existence of the 32-bit into degree-`< 53` binary polynomial RMFE proposed in open `leanVM` issue `#721`. |
-| `Goal4_RoundTight` | `∀ rc, MCGe (round rc) 1600` | Expected true | Proves every `XOR`-`AND` straight-line program computing one Keccak round requires at least `1600` `AND` gates (tight once `Goal2_Baseline` is credited). |
+| `Goal4_RoundTight` | `∀ rc, MCGe (round rc) 1600` | **Cleared in [`pr-13`](https://github.com/MuncleUscles/keccak-proving/pull/13)** | Proves every `XOR`-`AND` straight-line program computing one Keccak round requires at least `1600` `AND` gates (tight once `Goal2_Baseline` is credited). |
 | `Goal7_RmfeGapOne` | `(∀ k, PolyRMFE k (k + 1) → k ≤ 5) ∧ PolyRMFE 5 6` | Expected true | Sharp threshold for `d = k + 1` binary polynomial RMFEs: proves `k ≤ 5` and exhibits the tight `(5, 6)` construction. |
 
 ### Tier 3 · Frontier (Hard / Compute-Heavy Formalizations & Genuinely Open Problems)
