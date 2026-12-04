@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-16-5f65bfbe71a1-ec8b5da9a765",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-13-e39b5ed8dd88-b151da09f12f",
+            "points": "80",
+            "reason": "The downstream proof directly imports and utilizes the checked rank_bound criterion and exact one-round cost theorem established in pr-13, providing substantive mathematical reuse that enables the two-round lower bound derivation."
+          }
+        ],
+        "reason": "pr-13 provides essential formal mathematical infrastructure—specifically the single-round pulse method, rank lemma, and exact cost theorem—which is directly invoked in the proof body of downstream result pr-16, justifying a band 2 allocation for well-supported substantive reuse beyond routine infrastructure."
+      },
       "dependencies": [
         "pr-13-e39b5ed8dd88-b151da09f12f"
       ],
       "report": "reports/pr-16-5f65bfbe71a1-ec8b5da9a765.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47257327080",
-      "updatedAt": "2026-12-04T03:41:27.522Z",
+      "updatedAt": "2026-12-04T03:41:33.565Z",
       "commentId": 7399385912,
       "needsResume": true
     },
