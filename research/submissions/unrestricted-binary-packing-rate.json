@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Prove 5k ≤ 3d+8 for unrestricted binary polynomial packings and force width 51 at 32 channels",
+  "research_direction": "Season 1 Wave 2 Frontier 1, exact binary RMFE packing widths and the 32-channel lower-bound ladder",
+  "claim": "For every GF(2)-linear encoding and decoding of k independent coordinate products using one ordinary unreduced polynomial product with input degree below d, 5k ≤ 3d+8. In particular every 32-channel packing requires d ≥ 51 and every 64-channel packing requires d ≥ 104. The existing verified width-53 construction for 32 channels leaves only 51, 52 and 53 as possible minima.",
+  "novelty": "The same numerical budget was known only for the restricted projective-place model. The new proof propagates 5k−3d down the unrestricted shortening tree. Each non-cubic shortening of rank r ≥ 4 loses s channel dimensions with 5s ≤ 3r. At a cubic endpoint we certify all needed widths 5 through 19. Grouping by output functionals alone leaves exceptional cases (6,7), (8,10), (9,12). A new certificate chooses one annihilator per active group and proves those chosen scalar forms are linearly independent; a too-small codimension excludes all choices. A width-20 cubic endpoint shortens at the leading coefficient to thirteen channels of width 19. Old table-validation proofs are reused by their Lean source names. The new classifier is monotone in the channel count, so one threshold suffices per base width. The resulting affine rate holds for every linear polynomial packing, extending the earlier result for independently decoded local blocks. Each distinct ordinary group subset is checked once. A table of 208 explicit binary vectors supplies dual witnesses for 80 group/subset pairs. Each vector is checked by its dot products with the required forms, replacing search during proof checking.",
+  "limitations": "The theorem measures coefficient width for a single unreduced polynomial product with linear maps over GF(2). It is a universal lower bound. It includes no upper-bound construction and the exact 32- and 64-channel optima are open. There is no asymptotic attainment or measured performance claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/23",
+      "relationship": "The selected descent theorem either produces a cubic annihilator for every scalar decoder or shortens the width by r while losing at most floor((r+1)/2) channel dimensions. The associated uniform cubic cap is also used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/24",
+      "relationship": "Provides the original reader tables, grouping argument, word forms, and fixed-width tests. The selected capacity bound discharges every descent branch with at least sixteen channels and width at most 23. We adapt its grouping and bilinear realization proof for the new base cases."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/20",
+      "relationship": "Proves 4k <= 3(d+1) for unrestricted encoders, and 5k <= 3d+8 for a restricted projective-place allocation. The numerical expression itself is prior art. Here it applies to all linear binary polynomial packings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/7",
+      "relationship": "Supplies the existing 32/53 CRT upper bound. This establishes the upper endpoint for interpreting the lower bound here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/issues/721",
+      "relationship": "Upstream proposal for packing 32 parallel Keccak instances in an ordinary carry-less polynomial product. It gives the CRT construction used for the published upper-bound comparison."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2021/1033",
+      "relationship": "Jung Hee Cheon and Keewoo Lee give impossibility and density results for polynomial packings into quotient rings. The theorem here constrains the degree of the input encoder when its binary polynomial product is unreduced and its output decoder is arbitrary."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1912.06627",
+      "relationship": "Hugues Randriambololona develops a geometric theory of linear multiplication reductions. General evaluation/interpolation and bilinear reductions precede this work."
+    },
+    {
+      "reference": "https://arxiv.org/abs/math/0105007",
+      "relationship": "Noam D. Elkies treats finite linear recurrence sequences, an ingredient of the earlier cubic model."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/23",
+        "title": "Hankel shortening for unrestricted binary polynomial packings",
+        "authors": [
+          "Edgars Nemše, assisted by Codex"
+        ],
+        "relationship": "The selected descent theorem either produces a cubic annihilator for every scalar decoder or shortens the width by r while losing at most floor((r+1)/2) channel dimensions. The associated uniform cubic cap is also used.",
+        "priority_evidence": "Earlier public research PR on the same ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/24",
+        "title": "Exact sixteen-channel width via cubic reader classification",
+        "authors": [
+          "Edgars Nemše, assisted by Codex"
+        ],
+        "relationship": "Provides the original reader tables, grouping argument, word forms, and fixed-width tests. The selected capacity bound discharges every descent branch with at least sixteen channels and width at most 23. We adapt its grouping and bilinear realization proof for the new base cases.",
+        "priority_evidence": "Earlier public research PR on the same ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/20",
+        "title": "Four-shift obstruction and projective place budget",
+        "authors": [
+          "Edgars Nemše, assisted by Codex"
+        ],
+        "relationship": "Proves 4k <= 3(d+1) for unrestricted encoders, and 5k <= 3d+8 for a restricted projective-place allocation. The numerical expression itself is prior art. Here it applies to all linear binary polynomial packings.",
+        "priority_evidence": "Earlier public research PR on the same ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/7",
+        "title": "Width-53 packing for 32 Keccak instances",
+        "authors": [
+          "Keccak Proving Optimization contributors"
+        ],
+        "relationship": "Supplies the existing 32/53 CRT upper bound. This establishes the upper endpoint for interpreting the lower bound here.",
+        "priority_evidence": "Earlier public research PR on the same ledger."
+      }
+    ],
+    "discovery_basis": "Started from the credited unrestricted shortening law and observed that its integer rank loss makes the projective-place potential nondecreasing on descent. Tested the remaining cubic cases, certified independence of all representative selections, and used leading-coefficient shortening. The restricted numerical budget, underlying descent and group classification are prior art. The revised certificate solves the small binary separation systems in advance. The independent kernels verify the supplied solutions and the exceptional annihilator choices."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/unrestricted-binary-packing-rate.json",
+    "reproduce": "Run the pinned pnp check research/submissions/unrestricted-binary-packing-rate.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-23-63ab5a6e0a98-00cfaa4228a2",
+      "use": "Invokes both the selected unrestricted shortening disjunction and its cubic dimension bound in the induction.",
+      "importance": "These reduce arbitrary linear encoders and decoders to a smaller unrestricted problem or a certified cubic endpoint."
+    },
+    {
+      "id": "pr-24-b1026c5ad963-5c65d8979e2a",
+      "use": "Invokes the selected width-23 capacity on known branches, the published model equivalence, and adapts its recurrence, row, and separation machinery.",
+      "importance": "The exact cubic row representation connects the finite tests to arbitrary decoder functionals and the prior result cuts off the previously settled branch."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x8562799a4d8AC66F732fd47aF5c20018FF509f8F",
+    "contributions": "Edgars Nemše, assisted by Codex, developed the unrestricted budget argument, refined annihilator classification, and leading-coefficient reduction. Earlier shortening, grouping, definitions and restricted budget are credited above."
+  }
+}
