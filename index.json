@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Prove that the full 24-round Keccak permutation requires at least 1,601 binary AND gates",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "560",
+      "awardBudget": "700",
+      "initialPaid": "560",
+      "impactReserve": "140",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-10-aa398be78c2d-f6c115ff234a"
       ],
       "report": "reports/pr-19-f80dc2b950c2-d6c4de0693d7.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47270934255",
-      "updatedAt": "2026-12-04T05:28:12.570Z",
+      "updatedAt": "2026-12-04T05:28:17.968Z",
       "commentId": 7401934900,
       "needsResume": true
     },
