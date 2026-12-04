@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-29-8debb74f3f6b-0e2857d5b090",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-16-5f65bfbe71a1-ec8b5da9a765",
+            "points": "66",
+            "reason": "Substantive reuse beyond routine infrastructure is demonstrated: the downstream proof lifts the earlier pair masks through the first nonlinear layer using its linear-preimage construction, then applies its rectangle and isolated-output routing identities to recover all 1,600 output coordinates with fourth differences. Replacing this Keccak-specific geometry and routing would require a substantial alternative argument, not merely changing imports or restating a known fact. The earlier lower bound also supplies the existence of the first two chronological gates, though that use alone would not justify this award. The downstream four-direction lifting and cubic-annihilation argument remain distinct new work."
+          }
+        ],
+        "reason": "Award two bands, totaling 66 points from the existing 100-point reserve. The evidence supports meaningful mathematical reuse, not citation-only use, artificial splitting, circular attribution or duplicate awards. Standard circuit semantics and known linear-layer invertibility receive no discovery credit. Band3 is not warranted by the demonstrated impact of this single downstream extension. The remaining 34 reserve points return to the downstream contributor; the existing 400-point upfront payout is unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-16-5f65bfbe71a1-ec8b5da9a765"
       ],
       "report": "reports/pr-29-8debb74f3f6b-0e2857d5b090.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47329417886",
-      "updatedAt": "2026-12-04T12:15:28.218Z",
+      "updatedAt": "2026-12-04T12:15:33.420Z",
       "commentId": 7410719863,
       "needsResume": true
     },
