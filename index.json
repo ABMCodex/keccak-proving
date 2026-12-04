@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Prove the 1,600-AND lower bound for two consecutive Keccak rounds",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-13-e39b5ed8dd88-b151da09f12f"
+      ],
       "report": "reports/pr-16-5f65bfbe71a1-ec8b5da9a765.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47257327080",
-      "updatedAt": "2026-12-04T03:21:02.025Z",
+      "updatedAt": "2026-12-04T03:21:07.851Z",
       "commentId": 7399385912,
       "needsResume": true
     },
