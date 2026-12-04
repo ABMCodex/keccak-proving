@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Raise the unrestricted two-round Keccak AND lower bound to 1,602 using independent fourth differences",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-16-5f65bfbe71a1-ec8b5da9a765"
       ],
       "report": "reports/pr-29-8debb74f3f6b-0e2857d5b090.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47329417886",
-      "updatedAt": "2026-12-04T12:13:52.278Z",
+      "updatedAt": "2026-12-04T12:13:57.855Z",
       "commentId": 7410719863,
       "needsResume": true
     },
