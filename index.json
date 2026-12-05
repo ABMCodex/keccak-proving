@@ -13,7 +13,7 @@
       "evidenceKind": "research-note",
       "verification": "not-formal",
       "title": "No linked-CRT center of degree 10 or 11 can beat 2k-12: exhaustive center search via an annihilator lemma",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-68-9d148dd4aeae-252a84f6244f.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47503146301",
-      "updatedAt": "2026-12-05T09:22:23.225Z",
+      "updatedAt": "2026-12-05T09:22:27.427Z",
       "commentId": 7435488401,
       "needsResume": true
     },
