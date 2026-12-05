@@ -13,13 +13,18 @@
       "evidenceKind": "research-note",
       "verification": "not-formal",
       "title": "Every center and silent place of modulus degree <= 9: exact catalog for pr-34's linked CRT, a (7,9) extremal center, and 2k-12 stays optimal",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-34-d5012d393e53-f3a8c1925953",
+        "pr-52-3ca0da834699-0ed243115c4a",
+        "pr-49-d9596e6f68b4-94676f5ceb8d",
+        "pr-37-0b738e5c0371-1a95213f1c9f"
+      ],
       "report": "reports/pr-58-39decb21195e-d7ba41c3501b.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47492113376",
-      "updatedAt": "2026-12-05T07:05:40.689Z",
+      "updatedAt": "2026-12-05T07:05:45.151Z",
       "commentId": 7433842239,
       "needsResume": true
     },
