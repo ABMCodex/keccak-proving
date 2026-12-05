@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-59-d804f776a6ae-5088043a02aa",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-23-63ab5a6e0a98-00cfaa4228a2",
+            "points": "80",
+            "reason": "The downstream proof substantively reuses this artifact's machinery in its proof body: it imports the bundle's Code/Pack framework, PackingAnswer.result (for the cubic fourteen-channel endpoint in smallEndpoint), annihilator (in lowCap), shrink and rank_cap (in descend), and code_of_pack/upper. This is not citation-only: the entire asymptotic descent argument is built on the shrink/annihilator/rank_cap theorems, and the arbitrary-rank locator generalizes this artifact's remainder-and-tail cubic encoding. It is more than routine replaceable infrastructure since the downstream theorem's core inductive descent and small-rank endpoint directly depend on these exact results. However, the downstream result is itself a modest asymptotic improvement (liminf d/k >= 2, only effective for very large k), and the core low-rank Hankel principle is classical, so this is well-supported substantive reuse but not unusually strong demonstrated impact. Not band3 because the downstream contribution has limited practical impact, the locator/dimension technique generalizes but does not fundamentally depend on novelty here, and one band-2 allocation of 40 points from the 120-point reserve proportionally reflects genuine, verified proof-body reuse."
+          }
+        ],
+        "reason": "Only one eligible artifact (pr-23) shows verified substantive proof-body reuse in the downstream result pr-59. The proof of PackingAsymptotic.result directly invokes PackingAnswer.result.2.1, cubic_of_code, annihilator, shrink, rank_cap, code_of_pack and upper from the pr-23 bundle, and the new arbitrary-rank locator with remainder-and-tail encoding is a direct generalization of pr-23's cubic locator technique. This is genuine, meaningful mathematical reuse beyond routine infrastructure, warranting band 2. The remaining 80 points of reserve are not spent: no other eligible artifact exists, and a single band-2 allocation proportionally reflects that the downstream result, while a real formally verified improvement (asymptotic rate ceiling of one half vs the prior 5/3), has acknowledged practical limitations (exponential cutoff, no resolution of 32/64-channel optima, linear-only scope), so crediting the full reserve would overstate the upstream impact. No artificial splitting, circular attribution, or duplication was found; reuse is identical in treatment regardless of identity."
+      },
       "dependencies": [
         "pr-23-63ab5a6e0a98-00cfaa4228a2"
       ],
       "report": "reports/pr-59-d804f776a6ae-5088043a02aa.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47493515222",
-      "updatedAt": "2026-12-05T07:38:28.898Z",
+      "updatedAt": "2026-12-05T07:38:33.499Z",
       "commentId": 7434055726,
       "needsResume": true
     },
