@@ -20,13 +20,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-69-e89cce226fc5-1eac7212c72d",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-26-3a2601ad982b-6d674a0b8939",
+            "points": "33",
+            "reason": "The downstream proof concretely uses the earlier 1,601-gate bound to establish that a fourteen-gate prefix exists, and uses words/readWords to transport arbitrary bit inputs into the actual Keccak lane model. This is useful but replaceable infrastructure: a much weaker gate lower bound suffices for prefix existence, and lossless bit serialization is routine. The earlier quadratic-transfer classification and refined high-degree gate count do not substantively drive the new thirty-direction separation argument, so their full mathematical strength does not justify a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the existing 100-point downstream reserve; return the remaining 67 points to the downstream contributor. The verified reuse supports modest infrastructure impact, not discovery credit or substantive reuse of the earlier classification. No additional award is supported for inherited transitive results, and there is no demonstrated circular attribution or artificial splitting warranting rejection. The upfront payout and fixed total result budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-26-3a2601ad982b-6d674a0b8939"
       ],
       "report": "reports/pr-69-e89cce226fc5-1eac7212c72d.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47505054598",
-      "updatedAt": "2026-12-05T10:02:52.916Z",
+      "updatedAt": "2026-12-05T10:02:58.312Z",
       "commentId": 7435763725,
       "needsResume": true
     },
