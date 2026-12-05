@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Every unrestricted circuit for two full Keccak rounds requires at least 1,614 AND gates",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-26-3a2601ad982b-6d674a0b8939"
       ],
       "report": "reports/pr-69-e89cce226fc5-1eac7212c72d.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47505054598",
-      "updatedAt": "2026-12-05T10:01:16.844Z",
+      "updatedAt": "2026-12-05T10:01:21.486Z",
       "commentId": 7435763725,
       "needsResume": true
     },
