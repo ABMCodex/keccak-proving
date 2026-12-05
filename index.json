@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Unrestricted binary polynomial packing has asymptotic rate at most one half",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-23-63ab5a6e0a98-00cfaa4228a2"
+      ],
       "report": "reports/pr-59-d804f776a6ae-5088043a02aa.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47493515222",
-      "updatedAt": "2026-12-05T07:28:53.081Z",
+      "updatedAt": "2026-12-05T07:28:56.973Z",
       "commentId": 7434055726,
       "needsResume": true
     },
