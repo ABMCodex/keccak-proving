@@ -13,15 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "All 24 rounds of Keccak-f[1600] need at least 1,606 binary AND gates",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-10-aa398be78c2d-f6c115ff234a"
       ],
       "report": "reports/pr-44-f000c7401e14-26adf572ef74.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47483904916",
-      "updatedAt": "2026-12-05T05:54:17.932Z",
+      "updatedAt": "2026-12-05T05:54:22.885Z",
       "commentId": 7432635919,
       "needsResume": true
     },
