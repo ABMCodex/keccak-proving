@@ -20,13 +20,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-44-f000c7401e14-26adf572ef74",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-10-aa398be78c2d-f6c115ff234a",
+            "points": "40",
+            "reason": "The downstream result pr-44 uses pr-10 as a verified proof-body dependency: it states and proves its lower bound in pr-10's pinned Bound24 XOR–AND model, uses pr-10's keccakF/circuit semantics for the packed 24-round evaluator, and takes the 38,400-AND upper endpoint from Bound24.result.2. This is concrete substantive use of known formal infrastructure, but it is replaceable standard Keccak circuit/upper-bound infrastructure rather than a novel mathematical contribution, so it merits band 1."
+          }
+        ],
+        "reason": "Only pr-10 is listed as eligible. The downstream theorem depends on it in the proof body, not merely by citation: the lower bound is formulated against pr-10's circuit model and the theorem's upper conjunct directly uses pr-10's 38,400-AND construction. However, the reused material is known standard Keccak circuit infrastructure and a known upper bound, so the appropriate impact is modest infrastructure credit rather than substantive discovery credit."
+      },
       "dependencies": [
         "pr-10-aa398be78c2d-f6c115ff234a"
       ],
       "report": "reports/pr-44-f000c7401e14-26adf572ef74.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47483904916",
-      "updatedAt": "2026-12-05T05:55:50.280Z",
+      "updatedAt": "2026-12-05T05:55:56.319Z",
       "commentId": 7432635919,
       "needsResume": true
     },
