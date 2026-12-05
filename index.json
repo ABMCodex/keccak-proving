@@ -13,7 +13,7 @@
       "evidenceKind": "research-note",
       "verification": "not-formal",
       "title": "No silent place of modulus degree at most 8 breaks 2k-12: an exhaustive catalog for pr-34's linked-CRT framework",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-52-3ca0da834699-0ed243115c4a.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47481829467",
-      "updatedAt": "2026-12-05T05:12:13.175Z",
+      "updatedAt": "2026-12-05T05:12:17.766Z",
       "commentId": 7432338088,
       "needsResume": true
     },
