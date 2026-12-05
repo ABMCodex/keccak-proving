@@ -13,7 +13,7 @@
       "evidenceKind": "research-note",
       "verification": "not-formal",
       "title": "The 2k-12 linked-CRT packing is tight at k=64: the (0,20) coprimality obstruction to width 112",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-51-d5e096f7699e-8256d9cd881f.json",
       "run": "https://github.com/MuncleUscles/keccak-proving/actions/runs/47465449357",
-      "updatedAt": "2026-12-05T02:14:52.528Z",
+      "updatedAt": "2026-12-05T02:14:57.909Z",
       "commentId": 7429906664,
       "needsResume": true
     },
